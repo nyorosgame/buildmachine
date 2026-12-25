@@ -27,7 +27,7 @@ button.on{border-color:var(--on)}
 <div id="tr" style="position:fixed;right:8px;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:8;display:flex;gap:6px"><button id="hb" style="min-width:0;padding:8px 12px">📖 説明書</button><button id="sn" style="min-width:0;padding:8px 12px">🔊</button><button id="bm" style="min-width:0;padding:8px 12px">🎵</button><button id="lt" style="min-width:0;padding:8px 10px">🪶</button><button id="zb" style="min-width:0;padding:8px 12px">🔍</button><button id="cb" hidden style="min-width:0;padding:8px 12px">💬</button></div>
 <div id="cp" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:9;background:#111c;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;box-sizing:border-box"><div id="cq" style="display:flex;gap:6px;flex-wrap:wrap"></div><div style="display:flex;gap:6px"><input id="ci" maxlength="40" placeholder="メッセージを入力(40文字まで)" autocomplete="off" style="flex:1;min-width:0;font-size:16px;padding:10px;border-radius:8px;border:0;background:#fff;color:#000"><button id="cs" style="min-width:0">送信</button></div><button id="cx" style="min-width:0">閉じる</button></div>
 <div id="tm" hidden style="position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:9"><div style="background:#1a2230;padding:14px;border-radius:14px;display:flex;flex-direction:column;gap:10px;width:300px;max-width:92vw;box-sizing:border-box"><div style="font-weight:700;font-size:14px">ボディの形を選ぶ(今の組み立ては置き換わります。形の中だけブロックを置けます)</div><div id="tl" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:62vh;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch"></div><button id="tx">やめる</button></div></div>
-<div id="hp" hidden style="position:fixed;inset:0;background:#000b;z-index:10;display:flex;align-items:center;justify-content:center"><div style="background:#1a2230;border-radius:14px;width:380px;max-width:96vw;max-height:88vh;display:flex;flex-direction:column;padding:12px;box-sizing:border-box;gap:8px"><div style="font-weight:700;font-size:16px">📖 ブロック説明書 <small id="verl" style="color:#9fb0c8;font-weight:400">v41.0</small></div><div id="hl" style="overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;flex:1;font-size:13px;line-height:1.5"></div><button id="hx">閉じる</button></div></div>
+<div id="hp" hidden style="position:fixed;inset:0;background:#000b;z-index:10;display:flex;align-items:center;justify-content:center"><div style="background:#1a2230;border-radius:14px;width:380px;max-width:96vw;max-height:88vh;display:flex;flex-direction:column;padding:12px;box-sizing:border-box;gap:8px"><div style="font-weight:700;font-size:16px">📖 ブロック説明書 <small id="verl" style="color:#9fb0c8;font-weight:400">v42.0</small></div><div id="hl" style="overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;flex:1;font-size:13px;line-height:1.5"></div><button id="hx">閉じる</button></div></div>
 <div id="sm" hidden style="position:fixed;inset:0;background:#000b;z-index:10;display:flex;align-items:center;justify-content:center"><div style="background:#1a2230;border-radius:14px;width:380px;max-width:96vw;height:min(88vh,640px);display:flex;flex-direction:column;padding:12px;box-sizing:border-box;gap:8px"><div style="font-weight:700;font-size:16px">🏟 ステージを選ぶ(ひとり用)</div><div id="si" style="font-size:12px;color:#9fb0c8;min-height:34px"></div><div id="sl" style="overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-content:start"></div><div style="display:flex;gap:8px"><button id="sj0" style="flex:1">⏫ 先頭</button><button id="sj1" style="flex:1">⏬ 次のステージ</button></div><div style="display:flex;gap:8px"><button id="s0" style="flex:1">🏰 通常の城</button><button id="sx" style="flex:1">閉じる</button></div></div></div>
 <div id="tr2" style="position:fixed;right:8px;top:calc(env(safe-area-inset-top,0px) + 54px);z-index:7;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:96vw"><button id="wt" style="min-width:0;padding:6px 10px;font-size:13px">👁 観戦</button><button id="fcb" style="min-width:0;padding:6px 10px;font-size:13px">💬 チャット</button><button id="acb" style="min-width:0;padding:6px 10px;font-size:13px">👤 アカウント</button></div>
 <button id="wx" hidden style="position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:50%;transform:translateX(-50%);white-space:nowrap;z-index:8">✖ 観戦をやめる</button>
@@ -345,7 +345,7 @@ $('v2').onclick=()=>{vs=1;turn=1;msg='';ui()};$('vc').onclick=()=>{vs=2;turn=1;m
 $('cb').onclick=()=>{$('cp').hidden=!$('cp').hidden};
 $('cx').onclick=()=>$('cp').hidden=true;$('cs').onclick=()=>{if(sayText($('ci').value))$('ci').value=''};$('ci').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('cs').onclick()}};
 const HELP=[
-['🎮 基本',[['🏠 タイトルと☰メニュー','左上の「🏠 タイトル」で最初の画面に戻る。右上の「☰」に、説明書・チュートリアル・観戦・チャット・アカウント・ゴールドラッシュ・音の設定がまとまっている。'],['🎨 見た目','右上の「☰」の「🎨 見た目」で、画面とブロックの見た目を選べる。「クラシック」は前の版(v32まで)の見た目で、広告を最後まで見ると解放。変わるのは見た目だけで、使い方も強さも同じ。'],['⚙ 対戦ルール','対戦モードを選ぶと出るボタン。メテオ・水中・しかけ・Any・コストバトルをここで切り替える。ONのものはボタンにマークが出る。'],['操作','◀▶で移動、🔥で攻撃。必要なブロックには、切り離し・下降などの専用ボタンも出ます。'],['体力','ブロックの数が20個より少ない小さいボディほど、ブロック1個あたりの体力が少しだけ上がる(最大1.4倍)。']]],
+['🎮 基本',[['🏠 タイトルと☰メニュー','左上の「🏠 タイトル」で最初の画面に戻る。右上の「☰」に、説明書・チュートリアル・観戦・チャット・アカウント・ゴールドラッシュ・音の設定がまとまっている。'],['🎨 見た目','右上の「☰」の「🎨 見た目」で、画面とブロックの見た目を選べる。「クラシック」は前の版(v32まで)の見た目で、広告を最後まで見ると解放。変わるのは見た目だけで、使い方も強さも同じ。'],['📢 アプデ情報','タイトルか右上の☰メニューの「📢 アプデ情報」で、これまでに変わったところを見られる。まだ見ていない更新があるとNEWが付く。'],['⚙ 対戦ルール','対戦モードを選ぶと出るボタン。メテオ・水中・しかけ・Any・コストバトルをここで切り替える。ONのものはボタンにマークが出る。'],['操作','◀▶で移動、🔥で攻撃。必要なブロックには、切り離し・下降などの専用ボタンも出ます。'],['体力','ブロックの数が20個より少ない小さいボディほど、ブロック1個あたりの体力が少しだけ上がる(最大1.4倍)。']]],
 ['🧱 土台',[
 ['🪵ブロック','軽い基本のブロック。体力+1。大砲の弾が当たるとダメージ2。'],
 ['🛞車輪','左右ボタンで走る。車輪がないと動けない。重い機体でも地面に沈まない。'],
@@ -2648,5 +2648,31 @@ const _d=drawTrees;drawTrees=function(){const r=_d.apply(this,arguments);if(mode
 // ノーマルは5個まで
 const _p=put;put=function(e,first){if(mode=='build'&&tool=='lmine'&&!ANY()&&Object.values(cur()).filter(v=>v=='lmine').length>=5){if(first)toast('🪤 地雷はノーマルでは5個まで(♾Anyモードなら無制限)');return}return _p.apply(this,arguments)};
 window.LMN=m=>PS(m).length?left(m):null;window.LMS=()=>L;
+})();
+</script><script>
+// ===== 📢 アプデ情報 v42.0 =====
+// 新しい版を出すときは、LOG の一番上に [版, 日付, [内容…]] を足す
+(function(){
+const LOG=[
+['v42.0','2026/12/25',['📢 アプデ情報をゲームの中で見られるようにした(タイトルと、右上の☰メニュー)']],
+['v41.0','2026/12/25',['🪤 新ブロック「地雷」を追加。発射ボタンで足元に落とし、敵が踏むと爆発して上へふっとばす']],
+['v40.1','2026/12/25',['🎨 見た目を選べるようにした。広告を最後まで見ると「クラシック」が解放される']],
+['v39.0','2026/12/24',['🟪 新ブロック「テラブロック」を追加。5×5マスの超巨大ブロック','📖 説明書を整理した']],
+['v38.0','2026/12/24',['✏ 自作ボディを最大144マスまで大きくできるようにした','🔍 大きいボディを、拡大したり動かしたりしながら組めるようにした']],
+['v37.0','2026/12/24',['✂ 切り離しに向きを追加。外れる部分が赤く光って分かる']],
+['v36.0','2026/12/24',['📍 新システム「敵位置表示システム」を追加']],
+['v35.0','2026/12/24',['🧱 新ブロック「スプリング」「反射装甲」「ワイヤー銃」「弾薬庫」を追加','✏ 自作ボディと新しいボディを追加','♻ 材料を交換できるようにした']],
+['v34.0','2026/12/24',['🎨 ブロック1つ1つをオリジナルの絵にした']],
+['v33.0','2026/12/24',['🖥 タイトル・組み立て・試合の画面を、近未来メカ風に作りなおした']]
+];
+const $p=i=>document.getElementById(i),E=(t,h,c)=>{const e=document.createElement(t);if(h!=null)e.innerHTML=h;if(c)e.className=c;return e},V=LOG[0][0];
+let seen='';try{seen=localStorage.getItem('bs_up')||''}catch(e){}
+const st=E('style');st.textContent='#up42 .bd{font-size:13px;line-height:1.6}#up42 .u{border:1px solid #1d4a60;border-radius:5px;padding:8px 10px;margin-bottom:8px;background:#0a1826}#up42 .u.n{border-color:var(--am,#ffb63f)}#up42 .u b{font-size:15px}#up42 .u small{color:#9fb0c8;margin-left:8px}#up42 .u ul{margin:4px 0 0;padding-left:18px}#up42 .u i{font-style:normal;background:#d1481a;color:#fff;border-radius:3px;font-size:11px;font-weight:700;padding:1px 6px;margin-left:8px}'+
+'.upn::after{content:"NEW";display:inline-block;margin-left:6px;background:#d1481a;color:#fff;border-radius:3px;font-size:10px;font-weight:700;padding:0 5px;line-height:1.5;vertical-align:middle}#t_up{grid-column:1/-1}';document.head.appendChild(st);
+const p=E('div',null,'pn33');p.id='up42';p.hidden=true;p.innerHTML='<div><h3><span>📢 アプデ情報</span><button id="up42x">閉じる</button></h3><div class="bd">'+LOG.map(([v,d,L],i)=>'<div class="u'+(i?'':' n')+'"><b>'+v+'</b><small>'+d+'</small>'+(i?'':'<i>最新</i>')+'<ul>'+L.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>').join('')+'</div></div>';
+document.body.appendChild(p);p.onclick=e=>{if(e.target===p)p.hidden=true};$p('up42x').onclick=()=>{p.hidden=true};
+const B=[];function open(){try{se('sel')}catch(e){}p.firstElementChild.scrollTop=0;p.hidden=false;seen=V;try{localStorage.setItem('bs_up',V)}catch(e){}B.forEach(b=>b.classList.remove('upn'))}
+const add=(id,to)=>{const b=E('button','📢 アプデ情報');b.id=id;b.onclick=open;if(seen!==V)b.classList.add('upn');to.appendChild(b);B.push(b)};
+add('t_up',document.querySelector('#t_hb').parentNode);add('upb',$p('tr2'));
 })();
 </script></body></html>
